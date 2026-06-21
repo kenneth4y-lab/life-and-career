@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232F9E6B%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%234C8DBF%22/%3E%0A%3C/linearGradient%3E%3C/defs%3E%0A%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2232%22%20fill%3D%22url%28%23g%29%22/%3E%0A%3Ctext%20x%3D%2232%22%20y%3D%2241%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-weight%3D%22700%22%20font-size%3D%2224%22%20fill%3D%22white%22%20text-anchor%3D%22middle%22%3EJF%3C/text%3E%0A%3C/svg%3E">
+<title>Jiromer V. Ferrer — The Work-Ready Journal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F7FAF6;
+    --bg-soft:#EFF6EF;
+    --card:#FFFFFF;
+    --ink:#1F2D27;
+    --ink-soft:#5B6B63;
+    --border:#E4ECE2;
+    --primary:#2F9E6B;
+    --primary-dark:#1F7A52;
+    --coral:#F2785C;
+    --gold:#E8A33D;
+    --blue:#4C8DBF;
+    --purple:#8B6FB3;
+    --c-academic:#2F9E6B;
+    --c-communication:#4C8DBF;
+    --c-creative:#E8A33D;
+    --c-lifeskill:#F2785C;
+    --c-growth:#8B6FB3;
+    --white:#FFFFFF;
+    --nav-bg:rgba(255,255,255,0.9);
+    --status-complete-bg:rgba(47,158,107,0.13);
+    --status-complete-text:#1F7A52;
+    --status-progress-bg:rgba(232,163,61,0.18);
+    --status-progress-text:#9C6A1B;
+    --shadow:0 4px 20px rgba(31,45,39,0.07);
+    --shadow-lift:0 16px 36px rgba(31,45,39,0.14);
+    --radius:18px;
+  }
+  html[data-theme="dark"]{
+    --bg:#121A16;
+    --bg-soft:#1A2420;
+    --card:#1E2923;
+    --ink:#EAF1EC;
+    --ink-soft:#9FB2A6;
+    --border:#2B3A33;
+    --primary:#34B575;
+    --primary-dark:#7BE0AA;
+    --coral:#FF9176;
+    --gold:#F2BD63;
+    --blue:#6FB0E0;
+    --purple:#B79BE0;
+    --white:#1E2923;
+    --nav-bg:rgba(18,26,22,0.88);
+    --status-complete-bg:rgba(52,181,117,0.2);
+    --status-complete-text:#7BE0AA;
+    --status-progress-bg:rgba(242,189,99,0.2);
+    --status-progress-text:#F2C572;
+    --shadow:0 4px 20px rgba(0,0,0,0.35);
+    --shadow-lift:0 16px 36px rgba(0,0,0,0.5);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    line-height:1.6;
+    transition:background 0.3s ease, color 0.3s ease;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  svg{display:block;}
+  .icon{width:20px; height:20px; flex-shrink:0;}
+
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--ink); color:var(--bg);
+    padding:10px 16px; z-index:1200; font-size:0.85rem; border-radius:0 0 8px 0;
+  }
+  .skip-link:focus{left:0; top:0;}
+
+  /* ===== NAVBAR ===== */
+  .navbar{
+    position:sticky; top:0; z-index:100;
+    background:var(--nav-bg);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    transition:background 0.3s ease, border-color 0.3s ease;
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px; max-width:1080px; margin:0 auto; gap:14px;
+  }
+  .brand{
+    display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);
+    font-family:'Poppins', sans-serif; font-weight:700; font-size:0.9rem; white-space:nowrap;
+  }
+  .brand-mark{
+    width:30px; height:30px; border-radius:50%;
+    background:linear-gradient(135deg, var(--primary), var(--blue));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-size:0.66rem; font-weight:700; flex-shrink:0;
+  }
+  .nav-right{display:flex; align-items:center; gap:6px; min-width:0;}
+  .nav-links{display:flex; gap:2px; overflow-x:auto; scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{
+    text-decoration:none; color:var(--ink-soft); font-size:0.83rem; font-weight:500;
+    padding:9px 13px; border-radius:999px; white-space:nowrap;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible{background:var(--bg-soft); color:var(--primary-dark); outline:none;}
+  .theme-toggle{
+    flex-shrink:0; width:36px; height:36px; border-radius:50%;
+    border:1px solid var(--border); background:var(--card); color:var(--ink-soft);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+  .theme-toggle:hover{background:var(--bg-soft); color:var(--primary-dark); transform:rotate(12deg);}
+  .theme-toggle .icon-moon{display:none;}
+  html[data-theme="dark"] .theme-toggle .icon-sun{display:none;}
+  html[data-theme="dark"] .theme-toggle .icon-moon{display:block;}
+
+  .section{padding:80px 22px;}
+  .section-soft{background:var(--bg-soft); transition:background 0.3s ease;}
+  .wrap{max-width:880px; margin:0 auto;}
+
+  .eyebrow{
+    display:inline-block; font-size:0.74rem; font-weight:700; letter-spacing:0.1em;
+    color:var(--primary-dark); background:rgba(47,158,107,0.1);
+    padding:6px 14px; border-radius:999px; margin-bottom:16px;
+  }
+  h2{
+    font-family:'Poppins', sans-serif; font-weight:700;
+    font-size:clamp(1.5rem, 3vw, 2.05rem); margin-bottom:18px; color:var(--ink); max-width:22ch;
+  }
+  .lede{font-size:1rem; color:var(--ink-soft); max-width:62ch; margin-bottom:8px;}
+
+  /* ===== HERO ===== */
+  .hero{
+    min-height:86vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:64px 22px 56px; position:relative; overflow:hidden;
+  }
+  .hero-blobs{
+    position:absolute; inset:0; z-index:0; pointer-events:none;
+    background:
+      radial-gradient(420px 420px at 12% 18%, rgba(47,158,107,0.15), transparent 70%),
+      radial-gradient(380px 380px at 88% 24%, rgba(76,141,191,0.13), transparent 70%),
+      radial-gradient(360px 360px at 50% 95%, rgba(242,120,92,0.11), transparent 70%);
+  }
+  .hero-content{position:relative; z-index:1; display:flex; flex-direction:column; align-items:center;}
+  .kicker-pill{
+    font-size:0.76rem; font-weight:600; letter-spacing:0.04em; color:var(--primary-dark);
+    background:var(--card); border:1px solid var(--border); padding:8px 18px;
+    border-radius:999px; margin-bottom:26px; box-shadow:var(--shadow);
+  }
+  .avatar{
+    width:88px; height:88px; border-radius:50%;
+    background:linear-gradient(135deg, var(--primary), var(--blue));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins', sans-serif; font-weight:700; font-size:1.6rem;
+    margin-bottom:24px; box-shadow:var(--shadow-lift);
+  }
+  .hero h1{
+    font-family:'Poppins', sans-serif; font-weight:800;
+    font-size:clamp(1.95rem, 7vw, 3.3rem); line-height:1.16; margin-bottom:16px; color:var(--ink);
+  }
+  .hero-sub{font-size:1.02rem; color:var(--ink-soft); max-width:50ch; margin-bottom:30px;}
+  .btn-primary{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--primary); color:#fff; font-weight:600; font-size:0.94rem;
+    padding:14px 28px; border-radius:999px; text-decoration:none; border:none; cursor:pointer;
+    box-shadow:var(--shadow-lift); transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:var(--primary-dark);}
+
+  /* ===== ABOUT (info cards) ===== */
+  .info-grid{margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .info-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:18px; box-shadow:var(--shadow);
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+  }
+  .info-card:hover{transform:translateY(-3px); box-shadow:var(--shadow-lift);}
+  .info-icon{
+    width:38px; height:38px; border-radius:11px; background:var(--bg-soft); color:var(--primary-dark);
+    display:flex; align-items:center; justify-content:center; margin-bottom:12px;
+  }
+  .info-label{
+    display:block; font-size:0.68rem; font-weight:700; letter-spacing:0.06em;
+    color:var(--ink-soft); text-transform:uppercase; margin-bottom:6px;
+  }
+  .info-value{display:block; font-size:0.92rem; color:var(--ink); line-height:1.45;}
+
+  /* ===== PURPOSE ===== */
+  .purpose-grid{margin-top:28px; display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  .purpose-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px; box-shadow:var(--shadow); transition:background 0.3s ease, border-color 0.3s ease;
+  }
+  .purpose-num{
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:'Poppins', sans-serif; font-weight:700; font-size:0.8rem; color:#fff;
+    background:var(--primary); width:28px; height:28px; border-radius:50%; margin-bottom:14px;
+  }
+  .purpose-card h3{font-family:'Poppins', sans-serif; font-size:1.02rem; margin-bottom:8px;}
+  .purpose-card p{font-size:0.92rem; color:var(--ink-soft); line-height:1.6;}
+
+  /* ===== TIMELINE (field log) ===== */
+  .timeline{margin-top:34px; position:relative; padding-left:24px; border-left:2px solid var(--border);}
+  .timeline-item{
+    position:relative; margin-bottom:18px;
+    opacity:0; transform:translateY(14px);
+    transition:opacity 0.5s ease, transform 0.5s ease;
+  }
+  .timeline-item.show{opacity:1; transform:translateY(0);}
+  .timeline-item:last-child{margin-bottom:0;}
+  .t-dot{
+    position:absolute; left:-30px; top:22px; width:12px; height:12px; border-radius:50%;
+    background:var(--cat-color, var(--primary)); border:3px solid var(--bg);
+  }
+  .t-card{
+    background:var(--card); border:1px solid var(--border); border-left:4px solid var(--cat-color, var(--primary));
+    border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow);
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  }
+  .t-card:hover{transform:translateX(4px); box-shadow:var(--shadow-lift);}
+  .t-top{display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:8px; flex-wrap:wrap;}
+  .t-date{font-size:0.77rem; font-weight:600; color:var(--ink-soft);}
+  .status-pill{font-size:0.7rem; font-weight:700; padding:4px 11px; border-radius:999px;}
+  .status-pill.complete{background:var(--status-complete-bg); color:var(--status-complete-text);}
+  .status-pill.progress{background:var(--status-progress-bg); color:var(--status-progress-text);}
+  .t-activity{font-size:0.94rem; margin-bottom:8px; line-height:1.55;}
+  .t-tag{display:inline-block; font-size:0.73rem; font-weight:600; color:var(--cat-color, var(--primary));}
+
+  /* ===== SKILLS ===== */
+  .skills-list{margin-top:28px; display:flex; flex-direction:column; gap:14px;}
+  .skill-item{
+    background:var(--card); border:1px solid var(--border); border-radius:14px;
+    padding:15px 18px; box-shadow:var(--shadow); transition:background 0.3s ease, border-color 0.3s ease;
+  }
+  .skill-top{display:flex; justify-content:space-between; margin-bottom:10px; font-weight:600; font-size:0.92rem;}
+  .skill-pct{color:var(--ink-soft); font-weight:500; font-size:0.84rem;}
+  .bar{height:9px; background:var(--bg-soft); border-radius:999px; overflow:hidden;}
+  .bar-fill{height:100%; border-radius:999px; background:linear-gradient(90deg, var(--primary), var(--blue));}
+
+  /* ===== SERVICES ===== */
+  .service-grid{margin-top:28px; display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .service-card{
+    background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+    padding:24px 20px; box-shadow:var(--shadow);
+    transition:transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+  }
+  .service-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-lift);}
+  .service-icon{
+    width:42px; height:42px; border-radius:12px; background:var(--bg-soft); color:var(--primary-dark);
+    display:flex; align-items:center; justify-content:center; margin-bottom:14px;
+  }
+  .service-card h3{font-family:'Poppins', sans-serif; font-size:1.02rem; margin-bottom:8px;}
+  .service-card p{font-size:0.88rem; color:var(--ink-soft); line-height:1.55;}
+
+  /* ===== CONTACT ===== */
+  .oversight-note{
+    background:var(--card); border:1px solid var(--border); border-left:4px solid var(--coral);
+    padding:16px 18px; font-size:0.88rem; color:var(--ink-soft); border-radius:12px;
+    margin-bottom:28px; box-shadow:var(--shadow);
+  }
+  .contact-form{display:flex; flex-direction:column; gap:16px; max-width:520px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field label{font-size:0.77rem; font-weight:600; color:var(--ink-soft);}
+  .field input, .field textarea{
+    font-family:'Inter', sans-serif; background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:12px 14px; font-size:0.94rem; color:var(--ink); outline:none;
+    transition:border-color 0.2s ease;
+  }
+  .field input:focus, .field textarea:focus{border-color:var(--primary);}
+  .field textarea{resize:vertical; min-height:88px;}
+  .form-msg{font-size:0.84rem; color:var(--primary-dark); min-height:1.2em;}
+
+  /* ===== ACCESS / QR ===== */
+  .qr-card{
+    margin-top:24px; display:inline-block; background:var(--card); border:1px solid var(--border);
+    padding:16px; border-radius:var(--radius); box-shadow:var(--shadow);
+  }
+  .qr-card svg, .qr-card canvas, .qr-card img{display:block;}
+  .qr-note{font-size:0.84rem; color:var(--ink-soft); max-width:50ch; margin-top:16px;}
+
+  footer{padding:32px 22px 110px; text-align:center; font-size:0.78rem; color:var(--ink-soft);}
+
+  /* ===== ACCESS GATE ===== */
+  .gate{
+    position:fixed; inset:0; z-index:9999;
+    background:linear-gradient(160deg, var(--bg), var(--bg-soft));
+    display:flex; align-items:center; justify-content:center; padding:20px;
+    transition:opacity 0.4s ease, background 0.3s ease;
+  }
+  .gate-box{
+    max-width:380px; width:100%; text-align:center; background:var(--card);
+    border:1px solid var(--border); border-radius:22px; padding:38px 26px; box-shadow:var(--shadow-lift);
+  }
+  .gate-icon{
+    width:58px; height:58px; border-radius:50%;
+    background:linear-gradient(135deg, var(--primary), var(--blue));
+    display:flex; align-items:center; justify-content:center;
+    margin:0 auto 16px; color:#fff;
+  }
+  .gate-title{font-family:'Poppins', sans-serif; font-weight:700; font-size:1.18rem; margin-bottom:8px;}
+  .gate-sub{font-size:0.9rem; color:var(--ink-soft); margin-bottom:22px;}
+  .gate-form{display:flex; flex-direction:column; gap:12px;}
+  .gate-form input{
+    font-family:'Inter', sans-serif; text-align:center; border:1px solid var(--border);
+    border-radius:12px; padding:13px; font-size:1rem; letter-spacing:0.06em; background:var(--bg); color:var(--ink);
+  }
+  .gate-form input:focus{outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(47,158,107,0.15);}
+  .gate-form button{
+    font-family:'Inter', sans-serif; font-weight:600; border:none; background:var(--primary);
+    color:#fff; padding:13px; border-radius:12px; cursor:pointer; font-size:0.94rem;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .gate-form button:hover{background:var(--primary-dark); transform:translateY(-1px);}
+  .gate-msg{font-size:0.81rem; color:var(--coral); min-height:1.2em; margin-top:10px;}
+  .shake{animation:shakeX 0.4s;}
+  @keyframes shakeX{
+    0%,100%{transform:translateX(0);} 20%{transform:translateX(-8px);}
+    40%{transform:translateX(8px);} 60%{transform:translateX(-6px);} 80%{transform:translateX(6px);}
+  }
+
+  /* ===== SINGLE FAB + POPOVER ===== */
+  .fab-wrap{position:fixed; right:18px; bottom:18px; z-index:500; display:flex; flex-direction:column; align-items:flex-end; gap:12px;}
+  .fab{
+    display:flex; align-items:center; gap:8px; background:var(--ink); color:var(--bg); border:none;
+    border-radius:999px; padding:14px 20px; font-family:'Inter', sans-serif; font-weight:600;
+    font-size:0.86rem; cursor:pointer; box-shadow:var(--shadow-lift);
+    transition:transform 0.2s ease, background 0.2s ease;
+  }
+  .fab:hover{transform:translateY(-2px); background:var(--primary-dark); color:#fff;}
+  .popover{
+    position:absolute; bottom:60px; right:0;
+    background:var(--card); border:1px solid var(--border); border-radius:18px;
+    padding:12px; box-shadow:var(--shadow-lift);
+    display:flex; flex-direction:column; gap:3px; width:212px;
+    max-width:calc(100vw - 36px);
+    opacity:0; transform:translateY(10px) scale(0.96); pointer-events:none;
+    transition:opacity 0.2s ease, transform 0.2s ease;
+    transform-origin:bottom right;
+  }
+  .popover.open{opacity:1; transform:translateY(0) scale(1); pointer-events:auto;}
+  .popover-title{
+    font-size:0.68rem; font-weight:700; letter-spacing:0.06em; color:var(--ink-soft);
+    text-transform:uppercase; padding:4px 10px 8px;
+  }
+  .cat-btn{
+    display:flex; align-items:center; gap:10px; background:none; border:none; border-radius:12px;
+    padding:10px; font-family:'Inter', sans-serif; font-weight:600; font-size:0.86rem;
+    color:var(--ink); cursor:pointer; text-align:left; transition:background 0.15s ease;
+  }
+  .cat-btn .cat-icon{
+    width:26px; height:26px; border-radius:8px; background:var(--cat-color); color:#fff;
+    display:flex; align-items:center; justify-content:center; flex-shrink:0; opacity:0.88;
+  }
+  .cat-btn:hover, .cat-btn:focus-visible{background:var(--bg-soft); outline:none;}
+  .cat-btn.active{background:var(--bg-soft);}
+  .cat-btn.active .cat-icon{opacity:1;}
+
+  /* ===== DRAWER ===== */
+  .drawer-overlay{
+    position:fixed; inset:0; background:rgba(10,16,13,0.4); backdrop-filter:blur(2px);
+    z-index:600; opacity:0; pointer-events:none; transition:opacity 0.3s ease;
+  }
+  .drawer-overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; bottom:0; width:min(420px, 92vw); background:var(--bg);
+    z-index:601; transform:translateX(100%); transition:transform 0.35s ease, background 0.3s ease;
+    overflow-y:auto; padding:30px 24px; box-shadow:-12px 0 40px rgba(10,16,13,0.2);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-close{
+    position:absolute; top:16px; right:16px; background:var(--card); border:1px solid var(--border);
+    border-radius:50%; width:34px; height:34px; cursor:pointer; color:var(--ink);
+    display:flex; align-items:center; justify-content:center;
+    transition:transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .drawer-close:hover{background:var(--coral); color:#fff; transform:rotate(90deg);}
+  .drawer-icon-wrap{
+    width:46px; height:46px; border-radius:14px; background:var(--cat-color, var(--primary));
+    display:flex; align-items:center; justify-content:center; margin-bottom:16px; color:#fff;
+  }
+  .drawer-eyebrow{
+    font-size:0.73rem; font-weight:700; letter-spacing:0.08em; color:var(--cat-color, var(--primary));
+    margin-bottom:8px; text-transform:uppercase; display:block;
+  }
+  .drawer-title{font-family:'Poppins', sans-serif; font-weight:700; font-size:1.28rem; margin-bottom:12px;}
+  .drawer-desc{font-size:0.92rem; color:var(--ink-soft); margin-bottom:20px;}
+  .media-grid{
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px;
+  }
+  .media-grid:empty{display:none;}
+  .media-empty{
+    background:var(--card); border:1px dashed var(--border); border-radius:16px;
+    aspect-ratio:16/9; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    gap:8px; margin-bottom:22px; color:var(--ink-soft); padding:16px; text-align:center;
+  }
+  .media-empty .play-icon{
+    width:46px; height:46px; border-radius:50%; background:var(--cat-color, var(--primary));
+    color:#fff; display:flex; align-items:center; justify-content:center;
+  }
+  .media-empty .hint{font-size:0.77rem; max-width:85%;}
+  .media-item{
+    position:relative; border-radius:14px; overflow:hidden; aspect-ratio:1/1;
+    background:var(--bg-soft); border:1px solid var(--border);
+  }
+  .media-item img, .media-item video{width:100%; height:100%; object-fit:cover; display:block;}
+  .file-list{display:flex; flex-direction:column; gap:8px;}
+  .file-item{
+    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--border);
+    border-radius:12px; padding:11px 14px; font-size:0.87rem; text-decoration:none; color:var(--ink);
+    box-shadow:var(--shadow); transition:transform 0.15s ease;
+  }
+  .file-item:hover{transform:translateX(4px);}
+  .file-item--empty{opacity:0.55; cursor:default;}
+  .file-item--empty:hover{transform:none;}
+  .file-item .ext{
+    font-size:0.63rem; font-weight:700; letter-spacing:0.02em; background:var(--bg-soft);
+    color:var(--ink-soft); padding:3px 7px; border-radius:6px; flex-shrink:0;
+  }
+
+  @media (max-width:760px){
+    .section{padding:60px 18px;}
+    .hero{min-height:80vh; padding:48px 18px 44px;}
+    .info-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .purpose-grid{grid-template-columns:1fr;}
+    .service-grid{grid-template-columns:1fr;}
+    .nav-inner{padding:12px 14px;}
+    .brand span:last-child{display:none;}
+    .gate-box{padding:30px 20px;}
+    .timeline{padding-left:20px;}
+    .t-dot{left:-26px;}
+  }
+  @media (max-width:480px){
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div id="gate" class="gate">
+  <div class="gate-box">
+    <div class="gate-icon">
+      <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h2 class="gate-title" style="margin-bottom:6px;">This journal is private</h2>
+    <p class="gate-sub">Enter the access code to continue.</p>
+    <form id="gateForm" class="gate-form">
+      <input id="gateInput" type="password" autocomplete="off" placeholder="Access code" required>
+      <button type="submit">Unlock →</button>
+    </form>
+    <p id="gateMsg" class="gate-msg" aria-live="polite"></p>
+  </div>
+</div>
+
+<a href="#purpose" class="skip-link">Skip to content</a>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#cover" class="brand"><span class="brand-mark">JF</span><span>Jiromer's Journal</span></a>
+    <div class="nav-right">
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#purpose">Purpose</a>
+        <a href="#log">Entries</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#access">Access</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <svg class="icon icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></svg>
+        <svg class="icon icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<section id="cover" class="hero">
+  <div class="hero-blobs" aria-hidden="true"></div>
+  <div class="hero-content">
+    <span class="kicker-pill">Logbook No. 001 · Opened June 2026</span>
+    <div class="avatar">JF</div>
+    <h1>Hi, I'm Jiromer.</h1>
+    <p class="hero-sub">A running record of the skills I'm building, the things I practice, and the person I'm becoming — kept by a Grade 11, ASSH 01 student at San Lorenzo Ruiz Senior High School.</p>
+    <a href="#purpose" class="btn-primary">See my journal ↓</a>
+  </div>
+</section>
+
+<section id="about" class="section section-soft">
+  <div class="wrap">
+    <span class="eyebrow">ABOUT ME</span>
+    <h2>A bit about who's keeping this</h2>
+    <p class="lede">A short record, filled out once at the front of the journal — the rest gets added one entry at a time.</p>
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="M6 10.5V16c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 8v6"/></svg></div>
+        <span class="info-label">School</span><span class="info-value">San Lorenzo Ruiz Senior High School</span>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 7.5 4.5 4 5v13c3.5-.5 6.5 0 8 1.5 1.5-1.5 4.5-2 8-1.5V5c-3.5-.5-6.5 0-8 1.5Z"/><path d="M12 6.5V20"/></svg></div>
+        <span class="info-label">Strand &amp; Section</span><span class="info-value">Grade 11 — ASSH 01</span>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5 21 8v8l-5-2.5"/></svg></div>
+        <span class="info-label">Hobbies</span><span class="info-value">Photo &amp; video editing, music posters for Facebook, and cooking</span>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor" stroke="none"/></svg></div>
+        <span class="info-label">Goal</span><span class="info-value">To improve and become a better version of myself — more engaged, less nonchalant</span>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-5 5 5 5 0 0 1-5-5V4Z"/><path d="M7 5H4v1.5A3.5 3.5 0 0 0 7.5 10"/><path d="M17 5h3v1.5A3.5 3.5 0 0 1 16.5 10"/><path d="M12 13v3"/><path d="M9.3 16.5h5.4l.6 3.5h-6.6l.6-3.5Z"/></svg></div>
+        <span class="info-label">Competitions</span><span class="info-value">None yet — haven't joined one, so there's nothing to chase but a first</span>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="10" rx="1.2"/><path d="M2 19h20"/><path d="M9 19l1-2h4l1 2"/></svg></div>
+        <span class="info-label">Note</span><span class="info-value">First website I've ever owned, built with Claude</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="purpose" class="section">
+  <div class="wrap">
+    <span class="eyebrow">PURPOSE</span>
+    <h2>Why this journal exists</h2>
+    <p class="lede">This site is a digital portfolio for practical life and career-skill development — a supplementary record for the services I provide and the job applications I'm preparing for.</p>
+    <div class="purpose-grid">
+      <div class="purpose-card">
+        <span class="purpose-num">1</span>
+        <h3>Growth</h3>
+        <p>Every entry documents real growth in personal and social development: routine discipline, communication, and the small habits that build work readiness over time.</p>
+      </div>
+      <div class="purpose-card">
+        <span class="purpose-num">2</span>
+        <h3>Oversight</h3>
+        <p>This is an educational, career-preparation initiative kept under guardian oversight — online safety, privacy settings, and platform interactions are all reviewed regularly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="log" class="section section-soft">
+  <div class="wrap">
+    <span class="eyebrow">FIELD LOG</span>
+    <h2>Logged entries</h2>
+    <p class="lede">Dated and tagged — a sample of what gets recorded here as the work happens.</p>
+    <div class="timeline">
+      <div class="timeline-item" style="--cat-color:var(--c-academic);">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-date">May 15, 2026</span><span class="status-pill progress">In Progress</span></div>
+          <p class="t-activity">Reviewed lessons every night heading into exam season — aiming to finish the school year strong.</p>
+          <span class="t-tag">Academic Discipline</span>
+        </div>
+      </div>
+      <div class="timeline-item" style="--cat-color:var(--c-communication);">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-date">May 22, 2026</span><span class="status-pill progress">In Progress</span></div>
+          <p class="t-activity">Spoke up during a class recitation instead of staying quiet — small step, logged anyway.</p>
+          <span class="t-tag">Communication Practice</span>
+        </div>
+      </div>
+      <div class="timeline-item" style="--cat-color:var(--c-creative);">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-date">May 29, 2026</span><span class="status-pill complete">Complete</span></div>
+          <p class="t-activity">Edited and posted a new music poster on the Facebook page.</p>
+          <span class="t-tag">Creative &amp; Technical Skill</span>
+        </div>
+      </div>
+      <div class="timeline-item" style="--cat-color:var(--c-lifeskill);">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-date">June 5, 2026</span><span class="status-pill complete">Complete</span></div>
+          <p class="t-activity">Cooked a full meal from scratch for the family, start to finish.</p>
+          <span class="t-tag">Life Skill</span>
+        </div>
+      </div>
+      <div class="timeline-item" style="--cat-color:var(--c-growth);">
+        <div class="t-dot"></div>
+        <div class="t-card">
+          <div class="t-top"><span class="t-date">June 12, 2026</span><span class="status-pill progress">In Progress</span></div>
+          <p class="t-activity">Set a personal goal to become a better, less nonchalant version of myself this year.</p>
+          <span class="t-tag">Personal Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills" class="section">
+  <div class="wrap">
+    <span class="eyebrow">COMPETENCY LEDGER</span>
+    <h2>Skills on record</h2>
+    <p class="lede">A standing tally, updated as new entries come in.</p>
+    <div class="skills-list">
+      <div class="skill-item"><div class="skill-top"><span>Communication</span><span class="skill-pct">35%</span></div><div class="bar"><div class="bar-fill" style="width:35%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span>Collaboration</span><span class="skill-pct">30%</span></div><div class="bar"><div class="bar-fill" style="width:30%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span>Time Management</span><span class="skill-pct">60%</span></div><div class="bar"><div class="bar-fill" style="width:60%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span>Digital Literacy</span><span class="skill-pct">80%</span></div><div class="bar"><div class="bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><div class="skill-top"><span>Professional Presentation</span><span class="skill-pct">45%</span></div><div class="bar"><div class="bar-fill" style="width:45%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="section section-soft">
+  <div class="wrap">
+    <span class="eyebrow">PRACTICE SHEET</span>
+    <h2>What I'm practicing</h2>
+    <p class="lede">Small, real practice built from the things I already do — turned into something closer to actual client work.</p>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5 21 8v8l-5-2.5"/></svg></div>
+        <h3>Photo &amp; Video Editing</h3>
+        <p>Editing clips and photos — practicing turnaround time, revisions, and working from someone else's brief.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5.5-5 4 3.5L17 11l4 4"/></svg></div>
+        <h3>Music Poster Design</h3>
+        <p>Designing posters for the Facebook page — practicing layout, visual pacing, and quick proposals.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/><path d="M2 11h20"/><path d="M8 11V7"/><path d="M16 11V7"/></svg></div>
+        <h3>Home Cooking</h3>
+        <p>Preparing full meals from scratch — practicing planning, timing, and presentation under real conditions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <div class="wrap">
+    <span class="eyebrow">SIGN-OFF</span>
+    <h2>Get in touch</h2>
+    <p class="lede">For references, service inquiries, or questions about any entry in this logbook.</p>
+    <div class="oversight-note">All entries are reviewed with guardian oversight. Online safety, privacy settings, and platform interactions are monitored as part of this project's educational purpose.</div>
+    <form id="logForm" class="contact-form">
+      <div class="field"><label for="name">Name</label><input id="name" type="text" required></div>
+      <div class="field"><label for="email">Email</label><input id="email" type="email" required></div>
+      <div class="field"><label for="message">Message</label><textarea id="message" required></textarea></div>
+      <button type="submit" class="btn-primary" style="align-self:flex-start;">Send Message</button>
+      <p class="form-msg" id="formMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section id="access" class="section section-soft">
+  <div class="wrap">
+    <span class="eyebrow">ACCESS</span>
+    <h2>Share this journal</h2>
+    <p class="lede">No public listing — this opens only for whoever has the link or scans this code.</p>
+    <div class="qr-card"><div id="qrcode"></div></div>
+    <p class="qr-note">This code always points to wherever this page is currently hosted. The access code itself is shared separately — ask Jiromer directly.</p>
+  </div>
+</section>
+
+<footer>
+  LOGBOOK NO. 001 — KEPT BY JIROMER V. FERRER — UNLISTED: SHARED BY DIRECT LINK / QR CODE ONLY
+</footer>
+
+<div class="fab-wrap">
+  <div class="popover" id="popover">
+    <span class="popover-title">View by category</span>
+    <button class="cat-btn" data-cat="academic" style="--cat-color:var(--c-academic);">
+      <span class="cat-icon"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 7.5 4.5 4 5v13c3.5-.5 6.5 0 8 1.5 1.5-1.5 4.5-2 8-1.5V5c-3.5-.5-6.5 0-8 1.5Z"/></svg></span>Academic
+    </button>
+    <button class="cat-btn" data-cat="communication" style="--cat-color:var(--c-communication);">
+      <span class="cat-icon"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1-3.8A7.9 7.9 0 0 1 4 12Z"/></svg></span>Communication
+    </button>
+    <button class="cat-btn" data-cat="creative" style="--cat-color:var(--c-creative);">
+      <span class="cat-icon"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5 21 8v8l-5-2.5"/></svg></span>Creative
+    </button>
+    <button class="cat-btn" data-cat="lifeskill" style="--cat-color:var(--c-lifeskill);">
+      <span class="cat-icon"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/><path d="M2 11h20"/></svg></span>Life Skill
+    </button>
+    <button class="cat-btn" data-cat="growth" style="--cat-color:var(--c-growth);">
+      <span class="cat-icon"><svg class="icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9C7 9 4 6 4 3c4 0 7 2 8 6Z"/></svg></span>Growth
+    </button>
+  </div>
+  <button class="fab" id="fabBtn" aria-haspopup="true" aria-expanded="false">
+    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H10l2 2.5h7.5A1.5 1.5 0 0 1 21 9v8.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5v-11Z"/></svg>
+    <span class="fab-label">My Activities</span>
+  </button>
+</div>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Activity details" aria-hidden="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close panel">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg>
+  </button>
+  <div class="drawer-icon-wrap"><span id="drawerIcon"></span></div>
+  <span class="drawer-eyebrow" id="drawerEyebrow">ENTRY FILE</span>
+  <h3 class="drawer-title" id="drawerTitle">Category</h3>
+  <p class="drawer-desc" id="drawerDesc"></p>
+  <div class="media-grid" id="mediaGrid"></div>
+  <div class="media-empty" id="mediaEmpty">
+    <span class="play-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M8 5v14l11-7-11-7Z"/></svg></span>
+    <span class="hint">No photos or videos added yet for this entry</span>
+  </div>
+  <div class="file-list" id="drawerFiles"></div>
+</aside>
+
+<script>
+  // ----- Dark mode toggle -----
+  const themeToggle = document.getElementById('themeToggle');
+  themeToggle.addEventListener('click', function(){
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  });
+</script>
+
+<script>
+  // ----- Access gate ----- (runs early, no external dependency, so it always works)
+  // Change ACCESS_CODE to whatever code you want to give out. Case-sensitive.
+  const ACCESS_CODE = "ASSH01";
+  const gate = document.getElementById('gate');
+  const gateForm = document.getElementById('gateForm');
+  const gateInput = document.getElementById('gateInput');
+  const gateMsg = document.getElementById('gateMsg');
+  document.body.style.overflow = 'hidden';
+  gateForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(gateInput.value.trim() === ACCESS_CODE){
+      gate.style.opacity = '0';
+      setTimeout(()=>{ gate.style.display = 'none'; }, 400);
+      document.body.style.overflow = '';
+    } else {
+      gateMsg.textContent = 'Incorrect code — try again.';
+      gate.querySelector('.gate-box').classList.add('shake');
+      setTimeout(()=>gate.querySelector('.gate-box').classList.remove('shake'), 400);
+      gateInput.value = '';
+      gateInput.focus();
+    }
+  });
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+<script>
+  // ----- QR code pointing to wherever this page is hosted -----
+  document.addEventListener('DOMContentLoaded', function(){
+    if(window.QRCode){
+      new QRCode(document.getElementById("qrcode"), {
+        text: window.location.href,
+        width: 144,
+        height: 144,
+        colorDark: "#1F2D27",
+        colorLight: "#FFFFFF"
+      });
+    }
+  });
+</script>
+
+<script>
+  // Reveal timeline entries as they scroll into view
+  const rows = document.querySelectorAll('.timeline-item');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('show');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:0.2});
+  rows.forEach(r=>io.observe(r));
+
+  // Static demo form — no backend, just acknowledges the message
+  const form = document.getElementById('logForm');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    msg.textContent = 'Message received. (Demo form: connect to email or a form service to go live.)';
+    form.reset();
+  });
+</script>
+
+<script>
+  // ----- Single FAB + popover menu + drawer -----
+  // Each category mirrors the tags used in the Field Log section.
+  // Swap the placeholder files/video hint below with real links once you have them.
+  const categories = {
+    academic: {
+      label: 'Academic',
+      tag: 'Academic Discipline',
+      color: '#2F9E6B',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.5 5 7.5 4.5 4 5v13c3.5-.5 6.5 0 8 1.5 1.5-1.5 4.5-2 8-1.5V5c-3.5-.5-6.5 0-8 1.5Z"/></svg>',
+      desc: 'Study logs and reflections — proof of the daily grind to pass this school year.',
+      // PHOTOS & VIDEOS: put the actual file inside a "media" folder next to this HTML file,
+      // then add one line per file here. Example (uncomment + edit):
+      // {type:'image', src:'media/academic-1.jpg'},
+      // {type:'video', src:'media/academic-1.mp4'},
+      media: [
+      ],
+      // DOCUMENTS: put the file inside a "docs" folder next to this HTML file, then list it here.
+      files: [
+        {name:'Quarter 3 Reflection.pdf', ext:'PDF', url:''},
+        {name:'Study Log - May 2026.xlsx', ext:'XLSX', url:''}
+      ]
+    },
+    communication: {
+      label: 'Communication',
+      tag: 'Communication Practice',
+      color: '#4C8DBF',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 3.3 6.4L4 20l1-3.8A7.9 7.9 0 0 1 4 12Z"/></svg>',
+      desc: 'Notes from practicing speaking up — recitations, conversations, small wins.',
+      media: [
+      ],
+      files: [
+        {name:'Recitation Notes.pdf', ext:'PDF', url:''},
+        {name:'Communication Journal.docx', ext:'DOCX', url:''}
+      ]
+    },
+    creative: {
+      label: 'Creative',
+      tag: 'Creative & Technical Skill',
+      color: '#E8A33D',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="1.5"/><path d="M16 10.5 21 8v8l-5-2.5"/></svg>',
+      desc: 'Edited videos, photos, and music posters made for the Facebook page.',
+      media: [
+      ],
+      files: [
+        {name:'Music Poster Draft.png', ext:'PNG', url:''},
+        {name:'Edit Project Timeline.mp4', ext:'MP4', url:''}
+      ]
+    },
+    lifeskill: {
+      label: 'Life Skill',
+      tag: 'Life Skill',
+      color: '#F2785C',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-3Z"/><path d="M2 11h20"/></svg>',
+      desc: 'Cooking logs and other everyday skills practiced outside school.',
+      media: [
+      ],
+      files: [
+        {name:'Cooking Log.pdf', ext:'PDF', url:''},
+        {name:'Recipe Notes.docx', ext:'DOCX', url:''}
+      ]
+    },
+    growth: {
+      label: 'Growth',
+      tag: 'Personal Growth',
+      color: '#8B6FB3',
+      icon: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 9C7 9 4 6 4 3c4 0 7 2 8 6Z"/></svg>',
+      desc: 'Reflections on becoming a better, less nonchalant version of myself.',
+      media: [
+      ],
+      files: [
+        {name:'Goals Reflection.pdf', ext:'PDF', url:''},
+        {name:'Growth Journal Entry.pdf', ext:'PDF', url:''}
+      ]
+    }
+  };
+
+  const fabBtn = document.getElementById('fabBtn');
+  const popover = document.getElementById('popover');
+  const drawer = document.getElementById('drawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerClose = document.getElementById('drawerClose');
+
+  fabBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    const isOpen = popover.classList.toggle('open');
+    fabBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
+  document.addEventListener('click', function(e){
+    if(!e.target.closest('.fab-wrap')){
+      popover.classList.remove('open');
+      fabBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  function openDrawer(key){
+    const cat = categories[key];
+    drawer.style.setProperty('--cat-color', cat.color);
+    document.getElementById('drawerIcon').innerHTML = cat.icon;
+    document.getElementById('drawerEyebrow').textContent = 'ENTRY FILE — ' + cat.tag.toUpperCase();
+    document.getElementById('drawerTitle').textContent = cat.label;
+    document.getElementById('drawerDesc').textContent = cat.desc;
+
+    // Photos & videos: rendered from the local "media" folder (see categories.media above).
+    const mediaGrid = document.getElementById('mediaGrid');
+    const mediaEmpty = document.getElementById('mediaEmpty');
+    mediaGrid.innerHTML = '';
+    if(cat.media && cat.media.length > 0){
+      mediaEmpty.style.display = 'none';
+      cat.media.forEach(function(m){
+        const item = document.createElement('div');
+        item.className = 'media-item';
+        if(m.type === 'video'){
+          item.innerHTML = '<video src="' + m.src + '" controls></video>';
+        } else {
+          item.innerHTML = '<img src="' + m.src + '" alt="' + cat.label + ' photo" loading="lazy">';
+        }
+        mediaGrid.appendChild(item);
+      });
+    } else {
+      mediaEmpty.style.display = 'flex';
+    }
+
+    const fileList = document.getElementById('drawerFiles');
+    fileList.innerHTML = '';
+    cat.files.forEach(function(f){
+      const a = document.createElement('a');
+      const hasUrl = f.url && f.url.trim() !== '';
+      a.href = hasUrl ? f.url : '#';
+      a.className = 'file-item' + (hasUrl ? '' : ' file-item--empty');
+      if(hasUrl){
+        a.target = '_blank';
+        a.rel = 'noopener';
+      } else {
+        a.addEventListener('click', function(e){ e.preventDefault(); });
+      }
+      a.innerHTML = '<span class="ext">' + f.ext + '</span><span>' + f.name + '</span>';
+      fileList.appendChild(a);
+    });
+
+    document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+    document.querySelector('.cat-btn[data-cat="' + key + '"]').classList.add('active');
+
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    drawerOverlay.classList.add('open');
+  }
+
+  function closeDrawer(){
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawerOverlay.classList.remove('open');
+    document.querySelectorAll('.cat-btn').forEach(function(b){ b.classList.remove('active'); });
+  }
+
+  document.querySelectorAll('.cat-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      openDrawer(this.dataset.cat);
+      popover.classList.remove('open');
+      fabBtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      closeDrawer();
+      popover.classList.remove('open');
+      fabBtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
+</body>
+</html>
